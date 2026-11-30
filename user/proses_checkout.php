@@ -106,5 +106,8 @@ if ($qris) {
 // Gagal membuat QRIS: pesanan dibatalkan, keranjang tetap utuh
 $stmt = $pdo->prepare("UPDATE orders SET status_pesanan = 'dibatalkan' WHERE id = ?");
 $stmt->execute([$order_id]);
-kembali_ke_checkout($pesan_error ?: 'QRIS belum bisa dibuat, coba lagi atau pilih tunai');
+if (!empty($pesan_error)) {
+    error_log('Midtrans QRIS Error: ' . $pesan_error);
+}
+kembali_ke_checkout('QRIS belum bisa dibuat, coba lagi atau pilih tunai');
 ?>

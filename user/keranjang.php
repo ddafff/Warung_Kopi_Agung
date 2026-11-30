@@ -56,8 +56,8 @@ if ($aksi == 'tambah') {
     if (!$menu['tersedia']) {
         $_SESSION['pesan'] = $menu['nama'] . ' sedang tidak tersedia.';
         $_SESSION['jenis'] = 'galat';
-    } elseif ($jumlah >= 99) {
-        $_SESSION['pesan'] = 'Jumlah maksimal per menu adalah 99.';
+    } elseif ($jumlah >= 25) {
+        $_SESSION['pesan'] = 'Jumlah maksimal per menu adalah 25.';
         $_SESSION['jenis'] = 'peringatan';
     } else {
         $jumlah++;

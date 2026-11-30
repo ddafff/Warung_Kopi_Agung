@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (mb_strlen($nama) < 2 || mb_strlen($nama) > 40) {
         $error = 'Nama menu wajib diisi (2 sampai 40 karakter).';
-    } elseif ($harga == '' || (int)$harga < 1 || (int)$harga > 10000000) {
+    } elseif ($harga == '' || (int)$harga < 1 || (int)$harga > 1000000) {
         $error = 'Harga harus berupa angka lebih dari 0.';
     } elseif (!in_array($kategori, $daftar_kategori)) {
         $error = 'Pilih kategori menu.';

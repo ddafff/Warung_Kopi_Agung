@@ -1,5 +1,5 @@
 <?php
-// superadmin/tambah_meja.php — tambah nomor meja (1 sampai 999, tidak boleh sama). Setelah tersimpan, QR ditampilkan untuk dicetak.
+// superadmin/tambah_meja.php — tambah nomor meja (1 sampai 25, tidak boleh sama). Setelah tersimpan, QR ditampilkan untuk dicetak.
 session_start();
 require_once '../koneksi.php';
 include 'cek_superadmin.php';
@@ -12,8 +12,8 @@ $berhasil = false;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nomor = trim($_POST['nomor_meja'] ?? '');
 
-    if (!ctype_digit($nomor) || (int)$nomor < 1 || (int)$nomor > 999) {
-        $error = 'Nomor meja harus berupa angka 1 sampai 999.';
+    if (!ctype_digit($nomor) || (int)$nomor < 1 || (int)$nomor > 25) {
+        $error = 'Nomor meja harus berupa angka 1 sampai 25.';
     } else {
         $nomor = (int)$nomor;
         $stmt = $pdo->prepare("SELECT id FROM meja WHERE nomor_meja = ?");
@@ -62,8 +62,8 @@ include 'sa_header.php';
         <form class="formulir" method="POST">
             <div class="kolom-isian">
                 <label class="label-isian" for="nomor_meja"><i class="fa-solid fa-table-cells"></i> Nomor meja</label>
-                <input class="isian" type="number" id="nomor_meja" name="nomor_meja" min="1" max="999" value="<?= htmlspecialchars($nomor) ?>" placeholder="Contoh: 7" required>
-                <span class="petunjuk-isian">Angka 1 sampai 999, tidak boleh sama dengan meja lain.</span>
+                <input class="isian" type="number" id="nomor_meja" name="nomor_meja" min="1" max="25" value="<?= htmlspecialchars($nomor) ?>" placeholder="Contoh: 7" required>
+                <span class="petunjuk-isian">Angka 1 sampai 25, tidak boleh sama dengan meja lain.</span>
             </div>
             <div class="aksi-form">
                 <a class="tombol tombol-sekunder" href="kelola_meja.php">Batal</a>
