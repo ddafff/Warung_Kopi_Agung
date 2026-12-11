@@ -1,11 +1,11 @@
 <?php
-// koneksi.contoh.php — SALINAN CONTOH tanpa rahasia. Salin menjadi koneksi.php lalu isi.
+// koneksi.php — koneksi database + kunci Midtrans Sandbox
 date_default_timezone_set('Asia/Jakarta');
 
-$host   = 'localhost';
+$host = 'localhost';
 $dbname = 'warung_kopi_agung';
-$user   = 'root';
-$pass   = '';
+$user = 'root';
+$pass = '';
 
 // Alamat situs. Dipakai untuk isi QR code meja.
 // Uji dari HP: ganti localhost dengan IP laptop, contoh http://192.168.1.10/Warung_Kopi_Agung
